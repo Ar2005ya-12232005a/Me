@@ -16,7 +16,7 @@ const FLIP_SPRING = { type: 'spring', damping: 24, stiffness: 240, mass: 0.7 }
 // that size (or override via the `style` prop) when using it elsewhere.
 export default function PolaroidFlipCard(props) {
   const {
-  image = '/me.jpg',
+  image = '/ash.jpg',
   caption = '',
   backNote = "Believe you can and you're halfway there ♡",
   framePadding = 12,

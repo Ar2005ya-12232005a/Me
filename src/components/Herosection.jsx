@@ -2,7 +2,6 @@ import React, { useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'  
 import { gsap } from 'gsap'  
 import SplashCursor from './SplashCursor'  
-import Card3DStack from './Card3DStack'  
   
 const Herosection = () => {  
   const navigate = useNavigate()  
@@ -13,14 +12,6 @@ const Herosection = () => {
   const quoteRef = useRef(null)  
   const buttonRef = useRef(null)  
   
-  // Hero content is visible immediately on load (no scroll needed), so this  
-  // plays as a straight entrance sequence on mount rather than being  
-  // scroll-triggered. The heading pops first — a bit slower and softer now  
-  // so it reads as a deliberate entrance rather than a snap — then the  
-  // pill/card-stack/quote sweep in from either side with a slight curve  
-  // (small rotation) into the bounce, so the stack in the middle reads as  
-  // the focal point. Nav brand + link entrance now lives in Navbar.jsx  
-  // since the navbar is shared across every page.  
   useEffect(() => {  
     const tl = gsap.timeline({ defaults: { ease: 'back.out(1.7)' } })  
   
@@ -79,8 +70,6 @@ const Herosection = () => {
       }}  
     >  
       <style>{`  
-        /* Glossy blue gradient on "Better" — same blues as the hero blobs,
-           with a light sheen that sweeps across the letters. */
         .hero-shiny-text {
           display: inline-block;
           background: linear-gradient(
@@ -115,18 +104,20 @@ const Herosection = () => {
           margin-top: clamp(2.5rem, 6vh, 4.5rem);  
         }  
   
-        /* Portrait gap — now hosts the 3D card stack. Width is the  
-           responsive control; height is derived from it via aspect-ratio  
-           so the stack always has real space to size itself against,  
-           on every breakpoint. */  
+        /* "Available for new opportunities" pill — back in its original 
+           left-column slot, nudged right a bit so it doesn't sit flush 
+           against the edge. */  
+        .hero-pill-label {  
+          transform: translateX(clamp(10px, 2vw, 40px));  
+        }  
+  
+        /* Portrait gap — hosts Arya's photo, biased right-of-center, 
+           sized up from the original card-stack footprint. */  
         .hero-portrait-space {  
-          width: clamp(240px, 30vw, 400px);  
+          width: clamp(320px, 40vw, 520px);  
           aspect-ratio: 3 / 4;  
           flex-shrink: 0;  
-          /* Fixed, responsive leftward shift away from the quote text —  
-             a direct pixel offset instead of tuning grid-column ratios,  
-             which was fragile and let the fanned cards overlap the quote. */  
-          transform: translateX(clamp(-150px, -14vw, -80px));  
+          transform: translateX(clamp(20px, 4vw, 90px));  
         }  
   
         @media (max-width: 760px) {  
@@ -163,9 +154,13 @@ const Herosection = () => {
             margin-bottom: clamp(1.5rem, 5vh, 2.5rem);  
           }  
   
+          .hero-pill-label {  
+            transform: translateX(0);  
+          }  
+  
           .hero-portrait-space {  
-            width: clamp(210px, 65vw, 300px);  
-            transform: translateX(clamp(-60px, -12vw, -28px));  
+            width: clamp(260px, 80vw, 380px);  
+            transform: translateX(0);  
           }  
   
           .hero-quote {  
@@ -180,7 +175,6 @@ const Herosection = () => {
         }  
       `}</style>  
   
-      {/* Blob 1 — deep blue, bottom-left corner, spreading up and across */}  
       <div  
         style={{  
           position: 'absolute',  
@@ -198,7 +192,6 @@ const Herosection = () => {
         }}  
       />  
   
-      {/* Blob 2 — deep blue, bottom-right corner, mirrors blob 1 */}  
       <div  
         style={{  
           position: 'absolute',  
@@ -216,7 +209,6 @@ const Herosection = () => {
         }}  
       />  
   
-      {/* Blob 3 — bottom-center, ties the two corner blobs together and pushes color further up */}  
       <div  
         style={{  
           position: 'absolute',  
@@ -234,13 +226,8 @@ const Herosection = () => {
         }}  
       />  
   
-      {/* Splash cursor — white smoke/splash trail confined to the background layer only. 
-          It renders behind the wash/fade overlays and behind all text, nav, and buttons 
-          (see zIndex: 0 inside SplashCursor.js), and pointer-events are disabled on it 
-          so it never intercepts clicks either. */}  
       <SplashCursor color="#FFFFFF" />  
   
-      {/* Solid wash — sits just above the fade so the blue reads strong right up until it dissolves to white */}  
       <div  
         style={{  
           position: 'absolute',  
@@ -254,7 +241,6 @@ const Herosection = () => {
         }}  
       />  
   
-      {/* Bottom fade — white only, softens the very base of the section like the reference */}  
       <div  
         style={{  
           position: 'absolute',  
@@ -268,7 +254,6 @@ const Herosection = () => {
         }}  
       />  
   
-      {/* Heading block — pinned to the top of the section */}  
       <div className="hero-heading-block" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>  
         <h1  
           ref={headingRef}  
@@ -312,10 +297,6 @@ const Herosection = () => {
         </div>  
       </div>  
   
-      {/* Middle row: pill (left) — 3D card stack (left-of-center) — quote 
-          (right). The center column is intentionally biased left by giving 
-          the right column more of the 1fr share than the left column — 
-          true 1fr/1fr would put the stack dead-center. */}  
       <div  
         className="hero-middle-row"  
         style={{  
@@ -331,22 +312,24 @@ const Herosection = () => {
           padding: '0 clamp(1.5rem, 5vw, 4rem)',  
         }}  
       >  
-        {/* Pill — left column, pinned to its own start */}  
         <div  
-          ref={pillRef}  
-          className="hero-pill-label"  
-          style={{  
-            display: 'flex',  
-            alignItems: 'center',  
-            gap: 8,  
-            justifySelf: 'start',  
-            background: '#0a0a0a',  
-            border: '1px solid #ffffff',  
-            borderRadius: 999,  
-            padding: '8px 16px',  
-            color: '#ffffff',  
-          }}  
-        >  
+  ref={pillRef}  
+  className="hero-pill-label"  
+  style={{  
+    display: 'flex',  
+    alignItems: 'center',  
+    gap: 8,  
+    justifySelf: 'start',  
+    width: 'fit-content',  
+    whiteSpace: 'nowrap',  
+    background: '#0a0a0a',  
+    border: '1px solid #ffffff',  
+    borderRadius: 999,  
+    padding: '8px 14px',  
+    fontSize: '0.85rem',  
+    color: '#ffffff',  
+  }}  
+>
           <span  
             style={{  
               width: 8,  
@@ -359,13 +342,19 @@ const Herosection = () => {
           Available for new opportunities 
         </div>  
   
-        {/* Center — the 3D card stack fills this gap and scales itself 
-            off the space's own width/height (set via CSS above) */}  
         <div ref={stackRef} className="hero-portrait-space" style={{ justifySelf: 'center' }}>  
-          <Card3DStack />  
+          <img  
+            src="/Arya_Me2.png"  
+            alt="Arya Sankar Ram TS"  
+            style={{  
+              width: '100%',  
+              height: '100%',  
+              objectFit: 'contain',  
+              display: 'block',  
+            }}  
+          />  
         </div>  
   
-        {/* Quote — right column, pinned to its own end */}  
         <p  
           ref={quoteRef}  
           className="hero-body hero-quote"  
@@ -384,7 +373,6 @@ const Herosection = () => {
         </p>  
       </div>  
   
-      {/* Bottom row: left intentionally blank — Get in Touch button on the right */}  
       <div  
         className="hero-bottom-row"  
         style={{  
@@ -398,10 +386,8 @@ const Herosection = () => {
           padding: '0 clamp(1.5rem, 5vw, 4rem) clamp(2rem, 6vh, 3.5rem)',  
         }}  
       >  
-        {/* Left side — intentionally blank */}  
         <div />  
   
-        {/* Get in Touch button — right side, navigates to the Contact page */}  
         <button  
           ref={buttonRef}  
           className="hero-body"  
