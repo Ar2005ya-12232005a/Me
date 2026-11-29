@@ -5,6 +5,8 @@ import PolaroidFlipCard from './PolaroidFlipCard'
 import SplashCursor from './SplashCursor'
 import IsoSocials from './IsoSocials'
 
+// About me
+
 gsap.registerPlugin(ScrollTrigger)
 
 const AboutMeSection = () => {
