@@ -114,4 +114,21 @@ export const PROJECTS = [
     ],
     techStack: 'Python, TensorFlow, Keras, CNN, Flask, Flask-CORS, HTML, CSS, JavaScript, Chart.js',
   },
+    {
+    slug: 'bloomnest',
+    image: '/BloomNest.png',
+    title: 'BloomNest',
+    link: 'https://frontend-cyan-six-t8pnt6j9bp.vercel.app/',
+    summary:
+      "A maternal health companion that screens risk from everyday readings blood pressure, blood sugar, temperature, and heart rate using an XGBoost model layered under hard safety rules, so severe readings or danger-sign symptoms always flag as urgent regardless of the model's output. A dashboard visualizes trends and check history, and an AI assistant that explains results in plain language and answers questions about user-uploaded medical reports through a retrieval-augmented pipeline scoped per account.",
+    features: [
+      'Risk screening from BP, blood sugar, temperature, and heart rate',
+      'Safety-first rules that override the model on severe readings',
+      'Dashboard with trend charts and check history',
+      'AI chatbot explaining results in plain language',
+      'Report upload and Q&A via retrieval-augmented generation',
+      'JWT authentication with per-user data isolation',
+    ],
+    techStack: 'React, Vite, FastAPI, Python, XGBoost, scikit-learn, SQLAlchemy, Groq API, pypdf, JWT, bcrypt',
+  },
 ]
