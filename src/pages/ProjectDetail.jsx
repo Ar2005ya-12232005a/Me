@@ -3,6 +3,43 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { PROJECTS } from '../data/projects'
 
+// Live + GitHub links for the two projects that get both buttons.
+// Every other project keeps the single "Visit Github" button (project.link).
+const EXTRA_LINKS = {
+  'e-commerce-store': {
+    live: 'https://e-commercefrontend-nu.vercel.app/',
+    github: 'https://github.com/Ar2005ya-12232005a/E-commerce_main',
+  },
+  bloomnest: {
+    live: 'https://frontend-cyan-six-t8pnt6j9bp.vercel.app/',
+    github: 'https://github.com/Ar2005ya-12232005a/BloomNest',
+  },
+}
+
+const ctaButtonStyle = {
+  display: 'inline-block',
+  padding: '13px 28px',
+  borderRadius: 4,
+  background: '#0a0a0a',
+  border: '1.5px solid #ffffff',
+  outline: '1.5px solid #0a0a0a',
+  color: '#fff',
+  fontFamily: '"Google Sans", sans-serif',
+  fontWeight: 500,
+  fontSize: '0.9rem',
+  textDecoration: 'none',
+  transition: 'opacity 0.2s ease',
+}
+
+const dimOnHover = {
+  onMouseEnter: e => {
+    e.currentTarget.style.opacity = '0.85'
+  },
+  onMouseLeave: e => {
+    e.currentTarget.style.opacity = '1'
+  },
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams()
   const navigate = useNavigate()
@@ -76,6 +113,8 @@ export default function ProjectDetail() {
       </div>
     )
   }
+
+  const extraLinks = EXTRA_LINKS[project.slug]
 
   return (
     <div style={{ width: '100%', background: '#ffffff', boxSizing: 'border-box' }}>
@@ -216,17 +255,17 @@ export default function ProjectDetail() {
                 }}
               >
                 <span
-  aria-hidden
-  style={{
-    flexShrink: 0,
-    width: 6,
-    height: 6,
-    marginTop: 8,
-    borderRadius: 2,
-    background: '#0a0a0a',   // ← changed from '#2f6bff'
-    transform: 'rotate(45deg)',
-  }}
-/>
+                  aria-hidden
+                  style={{
+                    flexShrink: 0,
+                    width: 6,
+                    height: 6,
+                    marginTop: 8,
+                    borderRadius: 2,
+                    background: '#0a0a0a',
+                    transform: 'rotate(45deg)',
+                  }}
+                />
                 <span>{feature}</span>
               </li>
             ))}
@@ -241,33 +280,40 @@ export default function ProjectDetail() {
             borderTop: '1px solid rgba(10,10,10,0.08)',
           }}
         >
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-block',
-              padding: '13px 28px',
-              borderRadius: 4,
-              background: '#0a0a0a',
-              border: '1.5px solid #ffffff',
-              outline: '1.5px solid #0a0a0a',
-              color: '#fff',
-              fontFamily: '"Google Sans", sans-serif',
-              fontWeight: 500,
-              fontSize: '0.9rem',
-              textDecoration: 'none',
-              transition: 'opacity 0.2s ease',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.opacity = '0.85'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.opacity = '1'
-            }}
-          >
-            Visit Github
-          </a>
+          {extraLinks ? (
+            // E-Commerce Store and BloomNest: Live Link + Visit Github
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+              <a
+                href={extraLinks.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={ctaButtonStyle}
+                {...dimOnHover}
+              >
+                Live Link
+              </a>
+              <a
+                href={extraLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={ctaButtonStyle}
+                {...dimOnHover}
+              >
+                Visit Github
+              </a>
+            </div>
+          ) : (
+            // All other projects: single button, unchanged
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={ctaButtonStyle}
+              {...dimOnHover}
+            >
+              Visit Github
+            </a>
+          )}
         </div>
       </div>
     </div>
